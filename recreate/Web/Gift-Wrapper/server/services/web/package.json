@@ -1,0 +1,19 @@
+{
+  "name": "wrapped-web",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": "20.19.6"
+  },
+  "scripts": {
+    "build": "next build",
+    "start": "node --max-http-header-size=16384 node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3000"
+  },
+  "dependencies": {
+    "dompurify": "3.3.1",
+    "jsdom": "29.1.1",
+    "next": "14.2.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

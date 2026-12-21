@@ -1,0 +1,21 @@
+# BackDoorCTF 2026 — solve status for team "I love Jo Ann"
+
+Source platform: <https://backdoor.infoseciitr.in> · Team id 802 · User id 1646
+
+- **Total challenges:** 30
+- **Solved by this team:** 4
+- **Score:** 710
+
+| ID | Challenge | Category | Points | Solved at (UTC) | Writeup |
+|---:|---|---|---:|---|---|
+| 33 | Welcome | Misc | 100 | 2026-12-19 12:08:39 | [writeup](Misc/Welcome/writeup/writeup.md) |
+| 21 | Muscleman | Pwn | 100 | 2026-12-19 12:36:50 | [writeup](Pwn/Muscleman/writeup/writeup.md) |
+| 13 | Chronicle | Pwn | 271 | 2026-12-19 13:00:01 | [writeup](Pwn/Chronicle/writeup/writeup.md) |
+| 18 | Chainvote | Crypto | 239 | 2026-12-20 04:01:05 | [writeup](Crypto/Chainvote/writeup/writeup.md) |
+
+## Notes
+
+- Solve status was read from `GET /api/v1/challenges` (`solved_by_me`) and confirmed via `GET /api/v1/users/me/solves`.
+- **Exact flag strings are not present anywhere in the archived material.** CTFd does not expose submitted flags on any non-admin endpoint (verified: `/api/v1/users/me/solves`, `/me/fails`, `/me/submissions`, `/challenges/<id>/solves`, `/users/<id>/submissions?challenge_id=`), the handout flags are placeholders, and the live services are offline. To recover a literal flag value, open your own submission history in the CTFd web UI (Challenge → Submissions → reveal).
+- Writeups document the vulnerability and exploitation method derived from the shipped source/binaries.
+- Offline recreations of all service-based challenges are under [`recreate/`](recreate/README.md).

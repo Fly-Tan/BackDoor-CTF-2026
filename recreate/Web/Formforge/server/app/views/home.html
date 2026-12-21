@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormForge — Compose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+</head><body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="mark"></span><span class="name">Form<b>Forge</b></span></div>
+    <div>
+      <div class="navlbl">Workspace</div>
+      <nav class="nav">
+        <a href="/" class="navi is-active"><span class="ic c-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span>Compose</a>
+        <a href="/templates" class="navi"><span class="ic c-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Templates<span class="count">6</span></a>
+        <a href="/docs" class="navi"><span class="ic c-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a2 2 0 0 1 2-2h11v20H7a2 2 0 0 1-2-2z"/><path d="M9 2v20"/></svg></span>Docs</a>
+        <a href="/changelog" class="navi"><span class="ic c-mag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Changelog</a>
+      </nav>
+    </div>
+    <div class="side-foot">
+      <div class="promo">
+        <h4>Pro review</h4>
+        <p>Priority moderation and audit logs for your whole team.</p>
+        <button type="button">Upgrade workspace</button>
+      </div>
+      <div class="me"><span class="av">FF</span><div><div class="nm">Form Studio</div><div class="em">studio@formforge.dev</div></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <div class="ff-crumb">Workspace / Forms</div>
+        <h1>New form<span class="cur"></span></h1>
+      </div>
+      <div class="right">
+        <span class="status"><span class="dot"></span>Sandbox ready</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Strict CSP</span>
+        <span class="av-top">FF</span>
+      </div>
+    </div>
+
+    <div class="ff-grid">
+      <section class="card">
+        <div class="card-head"><h2><span class="led c1"></span>Markup</h2><span class="tag">HTML subset</span></div>
+        <div class="card-body">
+          <form id="f">
+            <div class="toolbar" id="tb">
+              <button type="button" data-wrap="b">Bold</button>
+              <button type="button" data-wrap="em">Italic</button>
+              <button type="button" data-ins="&lt;label&gt;Field&lt;/label&gt;&lt;input&gt;">Field</button>
+              <button type="button" data-ins="&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;">List</button>
+            </div>
+            <div class="term">
+              <div class="termbar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="fn">form.html</span></div>
+              <textarea id="markup" placeholder="&lt;h2&gt;Contact us&lt;/h2&gt;&lt;label&gt;Your name&lt;/label&gt;&lt;input&gt;"></textarea>
+            </div>
+            <div class="chips" id="allowed">
+              <span class="chip chip-label">allowed</span>
+            </div>
+            <div class="row actions">
+              <span class="hint" id="meta"><span id="count">0</span> chars <span class="sep">·</span> <kbd>⌘</kbd><kbd>↵</kbd> to create <span class="sep">·</span> <span id="saved" class="saved"></span></span>
+              <span class="ff-spacer"></span>
+              <button type="button" class="btn ghost" id="reset">Reset</button>
+              <button class="btn" type="submit">Create preview</button>
+            </div>
+          </form>
+          <div class="out" id="out"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="led c2"></span>Live preview</h2>
+          <span class="badge ok" title="Preview markup is rendered inside a sandboxed iframe nested in a shadow root, isolated from the app.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Isolated sandbox
+          </span>
+        </div>
+        <div class="card-body">
+          <div id="pv" class="ff-pv"><div class="ff-empty">Nothing to preview yet — start typing on the left.</div></div>
+          <div class="note"><span class="i">&#9432;</span><span>Previews execute in a shadow-root sandbox. Moderators open submissions in an isolated review browser.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="lower">
+      <div>
+        <h2 class="sub-h">Start from a template</h2>
+        <div class="templates" id="tmpls">
+          <div class="tmpl" data-tpl="&lt;h2&gt;Contact us&lt;/h2&gt;&lt;label&gt;Name&lt;/label&gt;&lt;input&gt;&lt;label&gt;Email&lt;/label&gt;&lt;input&gt;">
+            <span class="glow"></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
+            <h3>Contact form</h3><p>Name and email fields with a heading.</p>
+          </div>
+          <div class="tmpl" data-tpl="&lt;h2&gt;Feedback&lt;/h2&gt;&lt;p&gt;How did we do?&lt;/p&gt;&lt;label&gt;Your rating&lt;/label&gt;&lt;input&gt;">
+            <span class="glow"></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+            <h3>Feedback</h3><p>A single short response.</p>
+          </div>
+          <div class="tmpl" data-tpl="&lt;h2&gt;Bug report&lt;/h2&gt;&lt;label&gt;Summary&lt;/label&gt;&lt;input&gt;&lt;label&gt;Where&lt;/label&gt;&lt;input&gt;">
+            <span class="glow"></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="13" rx="4"/><path d="M12 3v4M4 11h3M17 11h3M4 17h3M17 17h3"/></svg></span>
+            <h3>Bug report</h3><p>Summary plus where it happened.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="sub-h">Activity</h2>
+        <section class="card"><div class="feed">
+          <div class="frow"><span class="st led c2"></span><span class="tx"><b>contact-us</b> rendered in sandbox</span><span class="tm">just now</span></div>
+          <div class="frow"><span class="st led c1"></span><span class="tx"><b>feedback</b> sent for review</span><span class="tm">4m</span></div>
+          <div class="frow"><span class="st led c2"></span><span class="tx"><b>rsvp</b> approved by moderator</span><span class="tm">1h</span></div>
+          <div class="frow"><span class="st led c1"></span><span class="tx"><b>survey</b> draft autosaved</span><span class="tm">2h</span></div>
+        </div></section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="application/json" id="app-config">{"api":"/api","exportEndpoint":"/moderator/export","moderator":false,"sandbox":"shadow+srcdoc"}</script>
+<script src="/static/js/sandbox.js"></script>
+<script src="/static/js/widget.js?label=FormForge%20Composer"></script>
+<script src="/static/js/home.js"></script>
+</body></html>

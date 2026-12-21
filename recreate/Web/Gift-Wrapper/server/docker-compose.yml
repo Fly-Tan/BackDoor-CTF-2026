@@ -1,0 +1,103 @@
+name: "wrapped"
+
+# CPU pinning below assumes an 8 vCPU host and reserves 0-5 for the reviewer
+# bot, which needs 4.4-5.6 vCPU at BOT_CONCURRENCY=4 and is the only service
+# here that fails silently when it is starved: a visit that misses its dwell
+# deadline returns a truncated flag or a dead oracle. Everything else is
+# request-driven and degrades gracefully, so it shares 6-7 with any co-tenant
+# challenges on the same host. Adjust or remove both cpuset lines if the host
+# is not 8 vCPU, or if this stack has the machine to itself.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+networks:
+  backend:
+    internal: true
+  edge: {}
+
+services:
+  vault:
+    build: ./services/vault
+    image: wrapped/vault:dev
+    init: true
+    networks: [backend]
+    cpuset: "6,7"
+    mem_limit: 512m
+    logging: *logging
+    restart: unless-stopped
+
+  web:
+    build: ./services/web
+    image: wrapped/web:dev
+    init: true
+    networks: [backend]
+    env_file:
+      - ./private/token.env
+    cpuset: "6,7"
+    mem_limit: 1g
+    logging: *logging
+    restart: unless-stopped
+
+  cache:
+    build: ./services/cache
+    image: wrapped/cache:dev
+    networks: [backend]
+    depends_on:
+      web:
+        condition: service_healthy
+    cpuset: "6,7"
+    mem_limit: 512m
+    logging: *logging
+    restart: unless-stopped
+
+  bot:
+    build: ./services/bot
+    image: wrapped/bot:dev
+    init: true
+    ipc: host
+    networks: [backend]
+    env_file:
+      - ./private/flag.env
+    environment:
+      VAULT_URL: http://vault:3000/
+      APP_URL: http://cache:8080/
+      A_ORIGIN_HOST: cache:8080
+      VISIT_SLEEP_MS: "110000"
+      BOT_CONCURRENCY: "4"
+      MAX_INFLIGHT_PER_TOKEN: "1"
+      MAX_QUEUE: "40"
+      MAX_QUEUED_PER_TOKEN: "2"
+      PER_TOKEN_BUDGET: "48"
+      TOKEN_WINDOW_MS: "3600000"
+      GLOBAL_RATE: "60"
+      GLOBAL_WINDOW_MS: "60000"
+    depends_on:
+      vault:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    cpuset: "0-5"
+    mem_limit: 4g
+    logging: *logging
+    restart: unless-stopped
+
+  ingress:
+    build: ./services/ingress
+    image: wrapped/ingress:dev
+    networks: [backend, edge]
+    ports:
+      - "127.0.0.1:${HOST_PORT_V:-6013}:3000"
+      - "127.0.0.1:${HOST_PORT_A:-6012}:8080"
+    depends_on:
+      vault:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    cpuset: "6,7"
+    mem_limit: 256m
+    logging: *logging
+    restart: unless-stopped

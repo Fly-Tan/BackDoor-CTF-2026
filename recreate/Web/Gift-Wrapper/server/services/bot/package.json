@@ -1,0 +1,12 @@
+{
+  "name": "wrapped-bot",
+  "version": "0.0.0",
+  "private": true,
+  "engines": { "node": "25.2.1" },
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

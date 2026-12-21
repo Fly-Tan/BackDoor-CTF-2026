@@ -65,3 +65,13 @@ Each challenge folder contains `description.md` and a `files/` subfolder with ev
 | [Gift Wrapper](Web/Gift Wrapper/description.md) | 484 | 91 | 1 | — |
 | [SnipStash](Web/SnipStash/description.md) | 473 | 119 | 0 | http://136.71.2.216:6017/ |
 | [WrapVault](Web/WrapVault/description.md) | 474 | 116 | 0 | http://136.71.2.216:6015 |
+
+---
+
+## Solve status & addenda (team "I love Jo Ann")
+
+- [SOLVED.md](SOLVED.md) — 4/30 challenges solved (score 710), with writeups and timestamps.
+- [recreate/](recreate/README.md) — offline local recreations of the live-service challenges.
+- Writeups for solved challenges are in `<category>/<challenge>/writeup/writeup.md`.
+
+> Note: exact flag strings are not recoverable from CTFd's public/user API or the handouts (flags were server-side and the services are offline). Recover literal values from your own CTFd submission history.
