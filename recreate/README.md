@@ -16,7 +16,7 @@ This keeps all material for a challenge (description, handout `files/`, writeup,
 |---|---|---|---|---|
 | Formforge | Node app + Playwright bot | full source + Dockerfile | `docker compose up --build` (:3000) | [`Web/Formforge/recreate`](../Web/Formforge/recreate) |
 | Clearloom | Python Flask | full source | `python server.py` | [`Web/Clearloom/recreate`](../Web/Clearloom/recreate) |
-| Gift Wrapper | Next.js multi-service | full source + Dockerfiles | `docker compose up --build` (needs `private/{flag,token}.env`, shipped) | [`Web/Gift Wrapper/recreate`](../Web/Gift%20Wrapper/recreate) |
+| Gift Wrapper | Next.js multi-service | full source + Dockerfiles | `docker compose up --build` (needs `private/{flag,token}.env`, shipped) **or** `local/run.sh` (nginx + node, no Docker) | [`Web/Gift Wrapper/recreate`](../Web/Gift%20Wrapper/recreate) |
 | unWrapped | FastAPI HTTP service | full source + synthetic secrets/segments | `./run.sh` (port 6010) | [`Crypto/unWrapped/recreate`](../Crypto/unWrapped/recreate) |
 | Chainvote | Python nc service | exact `chall.py` + shim | `socat` wrapper | [`Crypto/Chainvote/recreate`](../Crypto/Chainvote/recreate) |
 | matcha, mistki & marx | Python nc service | exact `chall.py` + Dockerfile | Dockerfile / `socat` | [`Crypto/matcha, mistki & marx/recreate`](../Crypto/matcha%2C%20mistki%20%26%20marx/recreate) |

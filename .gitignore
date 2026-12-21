@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 # Extracted at setup time from the LFS-tracked handout zip (do not commit).
 Crypto/Your Year in Fraud/recreate/server/circuit/
+
+# Node service deps / Next.js build output (created by Web/Gift Wrapper/recreate/local/run.sh)
+node_modules/
+.next/
+**/recreate/local/.run/

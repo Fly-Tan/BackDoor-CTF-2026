@@ -97,7 +97,7 @@ instances if needed, so the writeups can be followed."*
 | `Web/Cache Out!` | Varnish stack never served the app: POSTs were hashed (Varnish re-fetched them as GET → 405), the bot fetched the app directly instead of through the edge, `/dashboard` was cached across sessions (empty ticket list), the review page overwrote a visitor's `session` cookie with `bot-admin`, and Varnish 7.6 rewrites `Date` so the writeup's frozen-`Date` oracle never matched | VCL: pass non-GET + non-review/docs requests, cache only stored reviews; bot browses through `varnish`; bot cookie only returned to the bot; timestamp carried in `X-Origin-Date` (probe compares it, falling back to `Date`); `/dashboard` bug (`mine.items()` on a list) fixed. Prefix oracle now returns HIT for `flag{l`, `flag{lo`, `flag{loc` and MISS for `flag{a`, `flag{z`, `flag{lox` |
 | `Web/WrapVault` | export returned the raw `<iframe>` tag instead of the rendered frame (no headless Chrome), so the flag never appeared; solver read the recap id from a `Location` header that urllib had already followed, and an expected 403 crashed a login thread | export now fetches loopback iframes inside the container and inlines them; `/internal/flag` answers loopback only; solver uses `geturl()` and tolerates 403s. Verified end-to-end: `flag{local_placeholder_wrapvault}` comes back in the export |
 | `Web/Formforge` | `Dockerfile` had `COPY app/package*.json ./ 2>/dev/null \|\| true` — COPY has no shell, the build died on `lstat /2>/dev/null` | line dropped (the app has no package.json; `npm i express sanitize-html@2.17.5` stays) |
-| `Web/Gift Wrapper` | `docker compose up` aborted: `private/flag.env` and `private/token.env` are referenced but were never in the handout | both files shipped with placeholder values |
+| `Web/Gift Wrapper` | `docker compose up` aborted: `private/flag.env` and `private/token.env` are referenced but were never in the handout; `cpuset: 6,7` / `0-5` makes the stack refuse to start on any host with <8 vCPU (`invalid cpuset`); and the 5-service stack does not fit in a sandbox whose Docker uses `vfs` (the `node:25` base alone expands to ~9 GB) | both env files shipped with placeholder values; cpuset lines commented out with a note; added `local/run.sh` — the same stack without Docker (nginx cache + ingress, vault/web/bot as node processes, 6012/6013 as before) |
 | `Web/Formforge` | compose required `FLAG`/`MOD_TOKEN` to be exported before it would even parse | defaults added (override via env still works) |
 | 5 compose stacks | all defaulted to project name `recreate`, so two stacks collided on container names | distinct `name:` per stack (`backdoor-cache-out`, `backdoor-snipstash`, `backdoor-wrapvault`, `backdoor-formforge`, `wrapped`) |
 
@@ -108,6 +108,11 @@ instances if needed, so the writeups can be followed."*
   four Pwn binaries (`run.sh` / `./challenge` / `./chall` banners).
 - Docker stacks built and served: Cache Out! (:6014, prefix oracle verified), SnipStash (:6017),
   WrapVault (:6015, full race → export solve verified), Formforge app (:3000).
+- Gift Wrapper ran natively via `local/run.sh` (Docker `vfs` cannot hold it): studio :6012 and
+  vault :6013 answered; cache key confirmed query-blind (`/studio?team=T&html=X` MISS then
+  `/studio?team=T` HIT serving the injected body); vault ETag length flips with a matching
+  search (`6ed-…` vs `6c8-…`); a `/api/report` submission was picked up and a full bot visit
+  (flag note typed into the vault, then the studio page opened in Chromium) completed.
 - `docker compose config` valid for all five stacks; each stack now has its own compose project name.
 - Everything above ran with the placeholder flags in this repo; the original services are
   offline and CTFd never exposed submitted flags.

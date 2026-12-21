@@ -25,7 +25,7 @@ services:
     image: wrapped/vault:dev
     init: true
     networks: [backend]
-    cpuset: "6,7"
+    # cpuset: "6,7"   # disabled: host may have <8 vCPU (see note above)
     mem_limit: 512m
     logging: *logging
     restart: unless-stopped
@@ -37,7 +37,7 @@ services:
     networks: [backend]
     env_file:
       - ./private/token.env
-    cpuset: "6,7"
+    # cpuset: "6,7"   # disabled: host may have <8 vCPU (see note above)
     mem_limit: 1g
     logging: *logging
     restart: unless-stopped
@@ -49,7 +49,7 @@ services:
     depends_on:
       web:
         condition: service_healthy
-    cpuset: "6,7"
+    # cpuset: "6,7"   # disabled: host may have <8 vCPU (see note above)
     mem_limit: 512m
     logging: *logging
     restart: unless-stopped
@@ -80,7 +80,7 @@ services:
         condition: service_healthy
       web:
         condition: service_healthy
-    cpuset: "0-5"
+    # cpuset: "0-5"   # disabled: host may have <8 vCPU (see note above)
     mem_limit: 4g
     logging: *logging
     restart: unless-stopped
@@ -97,7 +97,7 @@ services:
         condition: service_healthy
       cache:
         condition: service_healthy
-    cpuset: "6,7"
+    # cpuset: "6,7"   # disabled: host may have <8 vCPU (see note above)
     mem_limit: 256m
     logging: *logging
     restart: unless-stopped

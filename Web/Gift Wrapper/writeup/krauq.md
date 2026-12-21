@@ -6,7 +6,7 @@
 - **Challenge:** Web / Gift Wrapper — 484 pts, 91 solves · [`../description.md`](../description.md)
 - **Handout:** [`../files/`](../files) (1 file)
 - **Local instance:** `http://127.0.0.1:6012` (app) / `:6013` (vault) — original endpoint is offline; see [`../recreate/`](../recreate)
-- **Run it:** `cd "Web/Gift Wrapper/recreate/server" && docker compose up --build`
+- **Run it:** `cd "Web/Gift Wrapper/recreate/local" && ./run.sh` (no Docker; or `cd ../server && docker compose up --build` on a machine with ≥8 vCPU and enough Docker disk)
 - **Note:** the scripts below still point at the original host (`136.71.x.x`); swap in `127.0.0.1` + the local port above to run them against the recreation.
 
 ---
