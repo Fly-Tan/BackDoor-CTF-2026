@@ -1,0 +1,4 @@
+# Populated by setup.sh from the LFS-tracked handout zip — do not commit.
+circuit/
+.proof_*.json
+__pycache__/

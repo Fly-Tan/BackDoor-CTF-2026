@@ -1,5 +1,8 @@
 # NO HO HO — local recreation
 
+> **Two implementations in this folder.** `server/chall.py` (+ `serve.sh`, `solve/solve.py`, this README) is the side-channel version rebuilt from the live service: WiFi-CSI/power PIN recovery, scrypt escrow, verbatim virtual filesystem. `server/server.py` is an alternate simpler "PIN hidden in system files" rebuild. Both are runnable; this README documents the side-channel one.
+
+
 Original endpoint: `nc 136.71.32.116 6005`. The handout had **no files** — this is a
 pure black-box terminal. This recreation rebuilds the service from the live
 protocol so you can practise the side-channel PIN recovery offline.

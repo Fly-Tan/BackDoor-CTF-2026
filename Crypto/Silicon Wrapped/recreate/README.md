@@ -1,5 +1,8 @@
 # Silicon Wrapped — local recreation
 
+> **Two implementations in this folder.** `server/chall.py` (+ `serve.sh`, `solve/solve.py`, this README) is the Ascon-AEAD128 + (7,4) Hamming RO-PUF version with real crypto verified against the handout test vector. `server/server.py` (+ `ascon_v12.py`) is an alternate DMR-fault/DFA oracle. Both are runnable; this README documents the Ascon/Hamming one.
+
+
 Original endpoint: `nc 136.71.32.116 6006`. The handout is Verilog
 (`top_soc.v`, `ro_puf_demo.v`, `test_vector.json`) — no server source. This
 recreation reproduces the observed wire protocol and the real cryptography so

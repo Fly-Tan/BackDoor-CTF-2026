@@ -24,28 +24,27 @@ This keeps all material for a challenge (description, handout `files/`, writeup,
 | waypoint | ELF + Scudo | exact binary + libs + run.sh | `./run.sh` + socat | [`Pwn/waypoint/recreate`](../Pwn/waypoint/recreate) |
 | sstvDecoder | ELF + libs | exact binary + libs | socat wrapper | [`Pwn/sstvDecoder/recreate`](../Pwn/sstvDecoder/recreate) |
 | Muscleman | ELF + musl libc | exact binary + libc | socat wrapper | [`Pwn/Muscleman/recreate`](../Pwn/Muscleman/recreate) |
+| Your Year in Fraud | Python nc + real `ezkl` | genuine binary + full circuit | `python server.py` (port 6001) | [`Crypto/Your Year in Fraud/recreate`](../Crypto/Your%20Year%20in%20Fraud/recreate) |
 
-## Black-box Web challenges — locally built instances
+## Black-box challenges — locally built instances
 
-These had no server material in the handout, but the detailed writeups in `writeup/` describe their architecture closely enough to rebuild a faithful practice instance (placeholder flags):
+These had no server material in the handout, but the description / writeups describe their behaviour closely enough to rebuild a faithful practice instance (placeholder flags):
 
 | Challenge | Instance | Folder |
 |---|---|---|
 | Cache Out! | Flask + Varnish 7.6 + ESI + admin bot | [`Web/Cache Out!/recreate`](../Web/Cache%20Out!/recreate) |
 | SnipStash | Flask + CSP nonce + webpack publicPath pollution + admin bot | [`Web/SnipStash/recreate`](../Web/SnipStash/recreate) |
 | WrapVault | Express + async-onboarding race + PDF export | [`Web/WrapVault/recreate`](../Web/WrapVault/recreate) |
+| NO HO HO | smart-lock terminal (6-digit PIN in system files, 3-attempt lockout) | [`Misc/NO HO HO/recreate`](../Misc/NO%20HO%20HO/recreate) |
+| Silicon Wrapped | FPGA Ascon DMR fault oracle + genuine Ascon + DFA solver | [`Crypto/Silicon Wrapped/recreate`](../Crypto/Silicon%20Wrapped/recreate) |
 
-## Black-box live services — self-consistent recreations (with solvers)
-
-These had no server source. The original encoding/model was not published, so
-each recreation reproduces the observed protocol and the challenge's structure
-with a self-consistent, solvable model. Each ships an end-to-end solver.
+All 16 live-service challenges now have a runnable local recreation. `sstvDecoder` and the Pwn binaries ship the exact handout binaries; `Your Year in Fraud` ships the genuine `ezkl` + full circuit. The three black-box `nc` services had no published server encoding, so their recreations reproduce the observed protocol with a self-consistent, solvable model:
 
 | Challenge | Instance | Folder |
 |---|---|---|
 | NO HO HO | smart-lock terminal; WiFi-CSI + power side-channel PIN recovery, scrypt escrow, 3-attempt rotation | [`Misc/NO HO HO/recreate`](../Misc/NO%20HO%20HO/recreate) |
 | Silicon Wrapped | Ascon-AEAD128 + (7,4) Hamming RO-PUF service, real crypto verified against handout test vector | [`Crypto/Silicon Wrapped/recreate`](../Crypto/Silicon%20Wrapped/recreate) |
-| Your Year in Fraud | zkML proof oracle; model verifier + optional real `ezkl verify` mode | [`Crypto/Your%20Year%20in%20Fraud/recreate`](../Crypto/Your%20Year%20in%20Fraud/recreate) |
+| Your Year in Fraud | zkML proof oracle; model verifier + real `ezkl verify` mode | [`Crypto/Your%20Year%20in%20Fraud/recreate`](../Crypto/Your%20Year%20in%20Fraud/recreate) |
 
 ## Generic nc-wrapper recipe (for the pwn/crypto TCP services)
 
@@ -58,7 +57,9 @@ socat -T600 TCP-LISTEN:<PORT>,reuseaddr,fork EXEC:"<COMMAND>"
 - Chronicle/waypoint: `EXEC:"./run.sh"` (sets bundled loader + libscudo).
 - sstvDecoder: `EXEC:"LD_LIBRARY_PATH=./lib ./challenge"`.
 - Chainvote / matcha: `EXEC:"python3 -u chall.py"`.
-- NO HO HO / Silicon Wrapped / Your Year in Fraud: `./serve.sh` from the folder (or `MODE=real ./serve.sh` for the zkML real-verifier mode).
+- NO HO HO: `./serve.sh` (self-contained side-channel terminal) or `EXEC:"python3 -u server.py"` (alternate, optional `PIN=`).
+- Silicon Wrapped: `./serve.sh` (Ascon/Hamming service) or `EXEC:"python3 -u server.py"` (alternate DFA oracle, optional `KEY=`).
+- Your Year in Fraud: `./serve.sh` (model mode) or `MODE=real ./serve.sh` / `EXEC:"python3 -u server.py"` after `setup.sh` (real `ezkl`).
 
 Then `nc 127.0.0.1 <PORT>`.
 
