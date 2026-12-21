@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Extracted at setup time from the LFS-tracked handout zip (do not commit).
+Crypto/Your Year in Fraud/recreate/server/circuit/

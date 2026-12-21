@@ -72,6 +72,6 @@ Each challenge folder contains `description.md` and a `files/` subfolder with ev
 
 - [SOLVED.md](SOLVED.md) — 4/30 challenges solved (score 710), with writeups and timestamps.
 - Writeups live in `<category>/<challenge>/writeup/`: the 4 solved-challenge writeups plus 6 external Web writeups from [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (Cache Out!, Clearloom, Formforge, Gift Wrapper, SnipStash, WrapVault).
-- Local recreations of the live-service challenges live **inside each challenge folder** at `<category>/<challenge>/recreate/`. See the [recreation index](recreate/README.md) for the full list, including locally rebuilt instances for the black-box Web challenges.
+- Local recreations of **all 16 live-service challenges** live **inside each challenge folder** at `<category>/<challenge>/recreate/`. See the [recreation index](recreate/README.md) for the full list. This includes locally rebuilt instances for the black-box Web challenges and the three remaining `nc` services (NO HO HO, Silicon Wrapped, Your Year in Fraud); the latter ships the genuine `ezkl` binary and full circuit so the proof oracle is real.
 
 > Note: exact flag strings are not recoverable from CTFd's public/user API or the handouts (flags were server-side and the services are offline). Recover literal values from your own CTFd submission history.

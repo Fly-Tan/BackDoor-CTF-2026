@@ -2,8 +2,16 @@
 
 **Original endpoint:** `nc 136.71.32.116 6006`
 
-**Status:** not auto-recreated — the handout contained no runnable server code or binary.
+**Status:** recreated. See [`README.md`](README.md) for setup and `server/`
+for the runnable oracle + `solve/` for the DFA solver.
 
-Handout is Verilog (ro_puf_demo.v, top_soc.v, test_vector.json) — an FPGA PUF/Ascon fault challenge. Recreate in simulation with Verilator: compile top_soc.v, drive the DMR glitch comparison, and expose the placeholder flag over a local socat service on the same protocol. Original endpoint: nc 136.71.32.116 6006
+No server source shipped with the challenge (only Verilog for the demo PUF and
+a test vector), so this is a faithful black-box rebuild of the documented
+protocol. It uses the genuine Ascon-AEAD128 algorithm (vendored reference
+implementation) and a real wrapped flag under a local key; the dual-deck DMR
+fault oracle and PROBE trace are simulated in Python so the DFA solve is
+tractable without Verilator. The real key/flag were server-side; both are
+placeholders here (set `KEY` / `FLAG`). End-to-end key recovery and decryption
+were verified.
 
-See the challenge description at `../description.md` for the original text and any downloadable files.
+See the challenge description at `../description.md` for the original text.

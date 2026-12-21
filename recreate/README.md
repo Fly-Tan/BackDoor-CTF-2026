@@ -24,22 +24,21 @@ This keeps all material for a challenge (description, handout `files/`, writeup,
 | waypoint | ELF + Scudo | exact binary + libs + run.sh | `./run.sh` + socat | [`Pwn/waypoint/recreate`](../Pwn/waypoint/recreate) |
 | sstvDecoder | ELF + libs | exact binary + libs | socat wrapper | [`Pwn/sstvDecoder/recreate`](../Pwn/sstvDecoder/recreate) |
 | Muscleman | ELF + musl libc | exact binary + libc | socat wrapper | [`Pwn/Muscleman/recreate`](../Pwn/Muscleman/recreate) |
+| Your Year in Fraud | Python nc + real `ezkl` | genuine binary + full circuit | `python server.py` (port 6001) | [`Crypto/Your Year in Fraud/recreate`](../Crypto/Your%20Year%20in%20Fraud/recreate) |
 
-## Black-box Web challenges — locally built instances
+## Black-box challenges — locally built instances
 
-These had no server material in the handout, but the detailed writeups in `writeup/` describe their architecture closely enough to rebuild a faithful practice instance (placeholder flags):
+These had no server material in the handout, but the description / writeups describe their behaviour closely enough to rebuild a faithful practice instance (placeholder flags):
 
 | Challenge | Instance | Folder |
 |---|---|---|
 | Cache Out! | Flask + Varnish 7.6 + ESI + admin bot | [`Web/Cache Out!/recreate`](../Web/Cache%20Out!/recreate) |
 | SnipStash | Flask + CSP nonce + webpack publicPath pollution + admin bot | [`Web/SnipStash/recreate`](../Web/SnipStash/recreate) |
 | WrapVault | Express + async-onboarding race + PDF export | [`Web/WrapVault/recreate`](../Web/WrapVault/recreate) |
+| NO HO HO | smart-lock terminal (6-digit PIN in system files, 3-attempt lockout) | [`Misc/NO HO HO/recreate`](../Misc/NO%20HO%20HO/recreate) |
+| Silicon Wrapped | FPGA Ascon DMR fault oracle + genuine Ascon + DFA solver | [`Crypto/Silicon Wrapped/recreate`](../Crypto/Silicon%20Wrapped/recreate) |
 
-## Live-service challenges not recreated (no server material, no writeup detail)
-
-- `Misc/NO HO HO` — nc 136.71.32.116 6005 (no files) — [`recreate/RECREATE-NOTE.md`](../Misc/NO%20HO%20HO/recreate/RECREATE-NOTE.md)
-- `Crypto/Silicon Wrapped` — nc 136.71.32.116 6006 (Verilog handout; FPGA/Verilator simulation needed) — [`RECREATE-NOTE.md`](../Crypto/Silicon%20Wrapped/recreate/RECREATE-NOTE.md)
-- `Crypto/Your Year in Fraud` — nc 136.71.32.116 6001 (EZKL circuit; proof-service needed) — [`RECREATE-NOTE.md`](../Crypto/Your%20Year%20in%20Fraud/recreate/RECREATE-NOTE.md)
+All 16 live-service challenges now have a runnable local recreation. `sstvDecoder` and the four Pwn binaries ship the exact handout binaries; `Your Year in Fraud` ships the genuine `ezkl` + full circuit; the rest are faithful rebuilds from the description/writeups.
 
 ## Generic nc-wrapper recipe (for the pwn/crypto TCP services)
 
@@ -52,6 +51,9 @@ socat -T600 TCP-LISTEN:<PORT>,reuseaddr,fork EXEC:"<COMMAND>"
 - Chronicle/waypoint: `EXEC:"./run.sh"` (sets bundled loader + libscudo).
 - sstvDecoder: `EXEC:"LD_LIBRARY_PATH=./lib ./challenge"`.
 - Chainvote / matcha: `EXEC:"python3 -u chall.py"`.
+- Your Year in Fraud: `EXEC:"python3 -u server.py"` on port 6001 (run `setup.sh` first).
+- NO HO HO: `EXEC:"python3 -u server.py"` on port 6005 (optional `PIN=`).
+- Silicon Wrapped: `EXEC:"python3 -u server.py"` on port 6006 (optional `KEY=`).
 
 Then `nc 127.0.0.1 <PORT>`.
 

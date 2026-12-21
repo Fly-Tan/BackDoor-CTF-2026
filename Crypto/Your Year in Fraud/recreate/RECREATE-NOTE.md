@@ -2,8 +2,14 @@
 
 **Original endpoint:** `nc 136.71.32.116 6001`
 
-**Status:** not auto-recreated — the handout contained no runnable server code or binary.
+**Status:** recreated. See [`README.md`](README.md) for setup and `server/`
+for the runnable oracle.
 
-Handout is an EZKL ZK circuit (network.ezkl, pk.key, vk.json, srs, input.json) — a removed range check lets you prove MALICIOUS from a BENIGN tx. Recreate the proof service with the ezkl binary from the handout and a placeholder flag on a valid-proof oracle. Original endpoint: nc 136.71.32.116 6001
+This recreation uses the genuine custom `ezkl` binary and the full circuit
+from the shipped handout (extracted from `files/ghostneuron_public.zip`), so the
+`ezkl verify` step is real — only the flag string is a placeholder. The local
+service reproduces the documented protocol: random-hex challenge, 20-bit PoW,
+`<challenge>:<N>:<proof.json>` + `END_PROOF`, public-input/output checks, and a
+flag on a valid malicious-output proof.
 
-See the challenge description at `../description.md` for the original text and any downloadable files.
+See the challenge description at `../description.md` for the original text.
