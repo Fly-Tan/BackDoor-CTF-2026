@@ -1,0 +1,28 @@
+services:
+  app:
+    build: ./app
+    environment:
+      FLAG: "flag{local_placeholder_cache_out}"
+      BOT_ENABLED: "1"
+    expose:
+      - "8000"
+
+  varnish:
+    image: varnish:7.6
+    depends_on:
+      - app
+    volumes:
+      - ./varnish/default.vcl:/etc/varnish/default.vcl:ro
+    command: ["-a", ":80", "-f", "/etc/varnish/default.vcl", "-s", "malloc,256m"]
+    ports:
+      - "6014:80"   # same port layout as the original challenge
+
+  # Optional real-browser admin bot. Swap the in-app thread for this by setting
+  # BOT_ENABLED=0 on the app and running the bot pointed at the varnish URL.
+  bot:
+    build: ./bot
+    profiles: ["browser-bot"]
+    environment:
+      BASE: "http://varnish"
+    depends_on:
+      - varnish

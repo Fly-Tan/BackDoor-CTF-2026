@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><title>WrapVault</title></head><body>
+<h1>WrapVault — yearly listening recap</h1>
+<h3>Register</h3>
+<form action="/api/auth/register" method="post" id="reg">
+  email <input name="email"><br>username <input name="username"><br>
+  password <input name="password"><button>register</button>
+</form>
+<h3>Login</h3>
+<form action="/api/auth/login" method="post" id="login">
+  email <input name="email"><br>password <input name="password"><button>login</button>
+</form>
+<h3>Publish a recap</h3>
+<form action="/recaps" method="post">
+  title <input name="title"><br>
+  description (markdown/HTML) <textarea name="description" rows="8" cols="60"></textarea><br>
+  <small>notes are saved, and exported, exactly as you type them</small><br>
+  <button>publish</button>
+</form>
+<script src="/js/bundle.js"></script>
+</body></html>

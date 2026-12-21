@@ -1,0 +1,7 @@
+services:
+  web:
+    build: ./app
+    environment:
+      FLAG: "flag{local_placeholder_wrapvault}"
+    ports:
+      - "6015:3000"   # same port layout as the original challenge

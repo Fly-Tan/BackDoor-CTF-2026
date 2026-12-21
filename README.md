@@ -71,7 +71,7 @@ Each challenge folder contains `description.md` and a `files/` subfolder with ev
 ## Solve status & addenda (team "I love Jo Ann")
 
 - [SOLVED.md](SOLVED.md) — 4/30 challenges solved (score 710), with writeups and timestamps.
-- [recreate/](recreate/README.md) — offline local recreations of the live-service challenges.
-- Writeups for solved challenges are in `<category>/<challenge>/writeup/writeup.md`.
+- Writeups live in `<category>/<challenge>/writeup/`: the 4 solved-challenge writeups plus 6 external Web writeups from [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (Cache Out!, Clearloom, Formforge, Gift Wrapper, SnipStash, WrapVault).
+- Local recreations of the live-service challenges live **inside each challenge folder** at `<category>/<challenge>/recreate/`. See the [recreation index](recreate/README.md) for the full list, including locally rebuilt instances for the black-box Web challenges.
 
 > Note: exact flag strings are not recoverable from CTFd's public/user API or the handouts (flags were server-side and the services are offline). Recover literal values from your own CTFd submission history.

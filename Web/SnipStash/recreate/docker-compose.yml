@@ -1,0 +1,16 @@
+services:
+  app:
+    build: ./app
+    environment:
+      FLAG: '{"flag":"flag{local_placeholder_snipstash}"}'
+      BOT_ENABLED: "1"   # requires playwright installed; set 0 to disable
+    ports:
+      - "6017:8000"
+
+  # Optional exfil collector (the <collector> in the writeup). Run with:
+  #   docker compose --profile collector up
+  collector:
+    build: ./collector
+    profiles: ["collector"]
+    ports:
+      - "8001:8000"
