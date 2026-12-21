@@ -7,7 +7,22 @@
 
 ## Flag
 
-> The exact flag string is **not recoverable from the CTFd API or the archived handouts**. CTFd hides submitted flags on all non-admin endpoints; `FLAG` is imported from `chall_secrets` which is not shipped, and the service (`nc 136.71.32.116 6003`) is offline. Recover the literal value from your own submission history in the CTFd web UI (Challenge → Submissions tab). The exploit below is derived from the exact server source and reproduces the solve against the local recreation.
+```
+flag{wh0_n33ds_st4k3_wh3n_y0u_c4n_f0rg3_th3_ch41n_v0t3}
+```
+
+This literal value was captured from the live service (`nc 136.71.32.116 6003`)
+by running the end-to-end solver below against a fresh session on 2026-12-20.
+The CTFd API still does not expose submitted flags on non-admin endpoints, so for
+the other solved challenges recover their literal values from your own submission
+history (Challenge → Submissions tab).
+
+> A ready-to-run solver is shipped at
+> [`../recreate/solve/exploit.py`](../recreate/solve/exploit.py). It connects,
+> recovers `d` and all three voter keys, votes unanimously, breaks the Guardian
+> with LLL, forges the release signature, and prints the flag. It works against
+> both the live service and the local recreation. Requires `pip3 install fpylll
+> cysignals`.
 
 ## Source
 
