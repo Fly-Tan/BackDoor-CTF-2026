@@ -1,0 +1,12 @@
+{
+  "standard": "NIST SP 800-232 Ascon-AEAD128",
+  "associated_data_ascii": "SILICON_WRAPPED_26",
+  "key_hex": "000102030405060708090a0b0c0d0e0f",
+  "nonce_hex": "101112131415161718191a1b1c1d1e1f",
+  "expected_tag_hex": "f523e27ab4b751e63f2a0e84b72c9a6e",
+  "expected_verilog_tag_le": "6e9a2cb7840e2a3fe651b7b47ae223f5",
+  "wrapped_ad_ascii": "FLAG",
+  "wrapped_nonce_hex": "08191608201600001122334455667788",
+  "wrapped_ct_hex": "e40c00df251d72d70e355598a6d441c20182e4462e219fcc1def33e2fb8c8f7e9fe175d92453b36952a86825cd925b91",
+  "wrapped_tag_hex": "1ce9b1c1df0b465d9d41561523b8c1f2"
+}

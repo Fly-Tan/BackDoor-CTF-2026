@@ -71,7 +71,7 @@ Each challenge folder contains `description.md` and a `files/` subfolder with ev
 ## Solve status & addenda (team "I love Jo Ann")
 
 - [SOLVED.md](SOLVED.md) — 4/30 challenges solved (score 710), with writeups and timestamps.
-- Writeups live in `<category>/<challenge>/writeup/`: the 4 solved-challenge writeups plus 6 external Web writeups from [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (Cache Out!, Clearloom, Formforge, Gift Wrapper, SnipStash, WrapVault).
-- Local recreations of the live-service challenges live **inside each challenge folder** at `<category>/<challenge>/recreate/`. See the [recreation index](recreate/README.md) for the full list, including locally rebuilt instances for the black-box Web challenges.
+- Writeups live in `<category>/<challenge>/writeup/`: the 4 solved-challenge writeups, an analysis writeup for **NO HO HO** (side-channel PIN recovery), plus 6 external Web writeups from [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (Cache Out!, Clearloom, Formforge, Gift Wrapper, SnipStash, WrapVault).
+- Local recreations of the live-service challenges live **inside each challenge folder** at `<category>/<challenge>/recreate/`. See the [recreation index](recreate/README.md) for the full list, including locally rebuilt instances for the black-box Web challenges **and** all three black-box live services (NO HO HO, Silicon Wrapped, Your Year in Fraud) — each with a runnable server and an end-to-end solver.
 
 > Note: exact flag strings are not recoverable from CTFd's public/user API or the handouts (flags were server-side and the services are offline). Recover literal values from your own CTFd submission history.

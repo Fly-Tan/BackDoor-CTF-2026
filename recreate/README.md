@@ -35,11 +35,17 @@ These had no server material in the handout, but the detailed writeups in `write
 | SnipStash | Flask + CSP nonce + webpack publicPath pollution + admin bot | [`Web/SnipStash/recreate`](../Web/SnipStash/recreate) |
 | WrapVault | Express + async-onboarding race + PDF export | [`Web/WrapVault/recreate`](../Web/WrapVault/recreate) |
 
-## Live-service challenges not recreated (no server material, no writeup detail)
+## Black-box live services — self-consistent recreations (with solvers)
 
-- `Misc/NO HO HO` — nc 136.71.32.116 6005 (no files) — [`recreate/RECREATE-NOTE.md`](../Misc/NO%20HO%20HO/recreate/RECREATE-NOTE.md)
-- `Crypto/Silicon Wrapped` — nc 136.71.32.116 6006 (Verilog handout; FPGA/Verilator simulation needed) — [`RECREATE-NOTE.md`](../Crypto/Silicon%20Wrapped/recreate/RECREATE-NOTE.md)
-- `Crypto/Your Year in Fraud` — nc 136.71.32.116 6001 (EZKL circuit; proof-service needed) — [`RECREATE-NOTE.md`](../Crypto/Your%20Year%20in%20Fraud/recreate/RECREATE-NOTE.md)
+These had no server source. The original encoding/model was not published, so
+each recreation reproduces the observed protocol and the challenge's structure
+with a self-consistent, solvable model. Each ships an end-to-end solver.
+
+| Challenge | Instance | Folder |
+|---|---|---|
+| NO HO HO | smart-lock terminal; WiFi-CSI + power side-channel PIN recovery, scrypt escrow, 3-attempt rotation | [`Misc/NO HO HO/recreate`](../Misc/NO%20HO%20HO/recreate) |
+| Silicon Wrapped | Ascon-AEAD128 + (7,4) Hamming RO-PUF service, real crypto verified against handout test vector | [`Crypto/Silicon Wrapped/recreate`](../Crypto/Silicon%20Wrapped/recreate) |
+| Your Year in Fraud | zkML proof oracle; model verifier + optional real `ezkl verify` mode | [`Crypto/Your%20Year%20in%20Fraud/recreate`](../Crypto/Your%20Year%20in%20Fraud/recreate) |
 
 ## Generic nc-wrapper recipe (for the pwn/crypto TCP services)
 
@@ -52,6 +58,7 @@ socat -T600 TCP-LISTEN:<PORT>,reuseaddr,fork EXEC:"<COMMAND>"
 - Chronicle/waypoint: `EXEC:"./run.sh"` (sets bundled loader + libscudo).
 - sstvDecoder: `EXEC:"LD_LIBRARY_PATH=./lib ./challenge"`.
 - Chainvote / matcha: `EXEC:"python3 -u chall.py"`.
+- NO HO HO / Silicon Wrapped / Your Year in Fraud: `./serve.sh` from the folder (or `MODE=real ./serve.sh` for the zkML real-verifier mode).
 
 Then `nc 127.0.0.1 <PORT>`.
 
