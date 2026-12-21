@@ -37,7 +37,9 @@ def probe(prefix):
     # find the newest ticket id from dashboard
     dash = OP.open(BASE + "/dashboard", timeout=8).read().decode()
     ids = re.findall(r"/tickets/([0-9a-f]{32})", dash)
-    tid = ids[0]
+    if not ids:
+        return False
+    tid = ids[-1]   # newest ticket (dashboard lists oldest first)
     post(f"/tickets/{tid}/report", {})
     time.sleep(4)  # bot latency + edge
     url = f"{BASE}/admin/review/{'?id='+tid}"  # review found via ticket map by id
@@ -47,9 +49,11 @@ def probe(prefix):
     if not m:
         return False
     url = f"{BASE}/admin/review/{m.group(1)}"
-    d1 = get_headers(url).get("Date", "")
+    h1 = get_headers(url)
+    d1 = h1.get("X-Origin-Date") or h1.get("Date", "")
     time.sleep(5)
-    d2 = get_headers(url).get("Date", "")
+    h2 = get_headers(url)
+    d2 = h2.get("X-Origin-Date") or h2.get("Date", "")
     return d1 == d2
 
 

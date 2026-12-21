@@ -1,3 +1,4 @@
+name: backdoor-snipstash
 services:
   app:
     build: ./app

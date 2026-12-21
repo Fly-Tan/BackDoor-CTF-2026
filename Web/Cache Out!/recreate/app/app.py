@@ -75,7 +75,7 @@ def dashboard():
     s = sess()
     if not s:
         return redirect("/")
-    mine = [t for t in TICKETS.values() if t["org"] == USERS[s]["org"]]
+    mine = {tid: t for tid, t in TICKETS.items() if t["org"] == USERS[s]["org"]}
     rows = "".join(
         f'<li><a href="/tickets/{tid}">{t["subject"]}</a> '
         f'{"[escalated]" if t["escalated"] else ""}</li>'
@@ -149,8 +149,18 @@ def admin_review(rid):
             '<h3>Similar human-verified tickets</h3><div class="empty-state">Matches are checked against the internal issue tracker during review.</div>'
     resp = make_response(html(f"<h2>Moderator review</h2>{panel}"))
     resp.headers["Cache-Control"] = "private, no-store"
+    # Varnish rewrites Date at delivery, so the frozen-oracle timestamp travels
+    # in its own header (preserved inside the stored object, like Date on the
+    # original box). The writeup's "two GETs share the backend Date" test maps
+    # to "two GETs share X-Origin-Date".
+    resp.headers["X-Origin-Date"] = datetime.datetime.now(datetime.timezone.utc).strftime(
+        "%a, %d %b %Y %H:%M:%S GMT")
     resp.headers["Vary"] = "Cookie"
-    resp.set_cookie("session", "bot-admin", httponly=True, samesite="Lax")
+    # Only the moderator session gets the cookie back (the edge strips it from
+    # the stored copy, as in the writeup); a normal visitor must not have their
+    # own session overwritten when they read someone else's review.
+    if request.cookies.get("session") == "bot-admin":
+        resp.set_cookie("session", "bot-admin", httponly=True, samesite="Lax")
     if matched:
         resp.headers["X-Store-Review"] = "1"
     return resp
@@ -167,11 +177,18 @@ checked against the verified issue tracker during moderation.</p>""")
 
 def _bot_visit(rid):
     """Stand-in for the Playwright admin bot: 'open' the review after a delay.
-    Structured so a real browser bot can be swapped in (see bot/bot.py)."""
+    Structured so a real browser bot can be swapped in (see bot/bot.py).
+
+    The bot browses through the edge (varnish), which is what makes a matched
+    review land in the cache; set BOT_VIA_EDGE=0 to hit the app directly.
+    """
     time.sleep(2.0)  # bot latency
     try:
         import urllib.request
-        req = urllib.request.Request(f"http://app:8000/admin/review/{rid}",
+        base = os.environ.get("BOT_BASE", "http://varnish")
+        if os.environ.get("BOT_VIA_EDGE", "1") != "1":
+            base = "http://app:8000"
+        req = urllib.request.Request(f"{base}/admin/review/{rid}",
                                      headers={"Cookie": "session=bot-admin"})
         urllib.request.urlopen(req, timeout=5).read()
     except Exception:

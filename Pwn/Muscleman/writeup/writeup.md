@@ -1,5 +1,7 @@
 # Writeup — Muscleman (Pwn, 100 pts)
 
+> **Second writeup in this folder:** [krauq.md](krauq.md) — community writeup for the same challenge, imported from [ctf.krauq.com](https://ctf.krauq.com/backdoorctf-2026) (with local-run notes for the recreation).
+
 - Challenge ID: 21 · <https://backdoor.infoseciitr.in/challenges/21>
 - Solved by team **I love Jo Ann** — 2026-12-19 12:36:50 UTC
 - Status: **SOLVED**

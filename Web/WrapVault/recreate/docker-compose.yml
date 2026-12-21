@@ -1,3 +1,4 @@
+name: backdoor-wrapvault
 services:
   web:
     build: ./app

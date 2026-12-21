@@ -1,3 +1,4 @@
+name: backdoor-cache-out
 services:
   app:
     build: ./app
@@ -13,7 +14,7 @@ services:
       - app
     volumes:
       - ./varnish/default.vcl:/etc/varnish/default.vcl:ro
-    command: ["-a", ":80", "-f", "/etc/varnish/default.vcl", "-s", "malloc,256m"]
+    command: ["-f", "/etc/varnish/default.vcl", "-s", "malloc,256m"]   # varnish:7.6 entrypoint already adds -a :80
     ports:
       - "6014:80"   # same port layout as the original challenge
 

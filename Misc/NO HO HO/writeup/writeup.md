@@ -1,5 +1,7 @@
 # Writeup — NO HO HO (Misc, 439 pts)
 
+> **Second writeup in this folder:** [krauq.md](krauq.md) — community writeup for the same challenge, imported from [ctf.krauq.com](https://ctf.krauq.com/backdoorctf-2026) (with local-run notes for the recreation).
+
 - Challenge ID: 6 · <https://backdoor.infoseciitr.in/challenges/6>
 - Author: `lime_for_snake`
 - Endpoint: `nc 136.71.32.116 6005` (live at time of analysis)

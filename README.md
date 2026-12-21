@@ -71,7 +71,24 @@ Each challenge folder contains `description.md` and a `files/` subfolder with ev
 ## Solve status & addenda (team "I love Jo Ann")
 
 - [SOLVED.md](SOLVED.md) — 4/30 challenges solved (score 710), with writeups and timestamps.
-- Writeups live in `<category>/<challenge>/writeup/`: the 4 solved-challenge writeups, an analysis writeup for **NO HO HO** (side-channel PIN recovery), plus 6 external Web writeups from [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (Cache Out!, Clearloom, Formforge, Gift Wrapper, SnipStash, WrapVault).
+- [WRITEUPS.md](WRITEUPS.md) — **index of every challenge** with its writeup(s), handout, local instance and how to start it.
+
+### Writeups (all 30 challenges covered)
+
+Writeups live in `<category>/<challenge>/writeup/`:
+
+| Source | Coverage | File |
+|---|---|---|
+| [krauq — BackdoorCTF 2026](https://ctf.krauq.com/backdoorctf-2026) | all 29 challenges that site covers | `writeup/writeup.md` (or `writeup/krauq.md` where a second writeup exists) |
+| this team ("I love Jo Ann") | Welcome, Muscleman, Chronicle, Chainvote + NO HO HO analysis | `writeup/writeup.md` |
+| [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) | the 6 Web challenges (with screenshots) | `writeup/writeup.md` |
+
+Every imported krauq writeup starts with a header block that maps the text onto this archive:
+the handout path (`files/…` — the original said `attachments/…`), the local instance address
+(`127.0.0.1:<port>`), the command to start it, and a reminder to swap the dead `136.71.x.x`
+host in the exploit scripts for localhost. So the flow is: `cd <Category>/<Challenge>`, start
+`recreate/` if the challenge had a live service, then follow the writeup.
+
 - Local recreations of **all 16 live-service challenges** live inside each challenge folder at `<category>/<challenge>/recreate/` (see the [recreation index](recreate/README.md)). This includes locally rebuilt black-box Web instances and the three black-box `nc` services (NO HO HO, Silicon Wrapped, Your Year in Fraud), each with a runnable server and an end-to-end solver. The zkML oracle ships the genuine `ezkl` binary + full circuit for real verification.
 
 > Note: exact flag strings are not recoverable from CTFd's public/user API or the handouts (flags were server-side and the services are offline). Recover literal values from your own CTFd submission history.

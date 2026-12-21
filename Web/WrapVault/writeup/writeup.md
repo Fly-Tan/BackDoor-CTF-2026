@@ -1,5 +1,7 @@
 # WrapVault
 
+> **Second writeup in this folder:** [krauq.md](krauq.md) — community writeup for the same challenge, imported from [ctf.krauq.com](https://ctf.krauq.com/backdoorctf-2026) (with local-run notes for the recreation).
+
 > **Source writeup:** [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (external solver writeup, included for reference). Screenshots are in `img/`.
 
 
@@ -19,7 +21,7 @@ register itself answers something odd
 
 role null, onboarding pending, and the statement already said new accounts finish onboarding asynchronously. i kept that in a corner and went read /js/bundle.js. three small functions at the top, nobody calls them, and each one fetches an url hidden in an `atob()`
 
-![bundle.js](img/wrapvault/screen1.png)
+![bundle.js](img/screen1.png)
 
 once decoded, /api/v1/recaps/snapshot, /api/v1/recaps/report and /api/v1/recaps/export, and no button in the UI points at any of them. what do they say to me?
 
@@ -115,15 +117,15 @@ and my collector got
 
 port 3000, the app itself (web is its compose name i guess). from outside, /internal/flag on the app is the normal 404 page, from inside it could answer something else. no need to read a cross origin answer from js either, chrome prints an iframe with whatever it loaded, the pdf is my read channel. one iframe on /internal/flag with a label above
 
-![payload](img/wrapvault/screen2.png)
+![payload](img/screen2.png)
 
 on the site the same recap shows only the labels, the sanitizer ate the iframes
 
-![recap page](img/wrapvault/screen3.png)
+![recap page](img/screen3.png)
 
 and the export has the flag in the frame under `/internal/flag`
 
-![export pdf](img/wrapvault/screen4.png)
+![export pdf](img/screen4.png)
 
 ## Steps to reproduce
 

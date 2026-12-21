@@ -14,17 +14,17 @@ This keeps all material for a challenge (description, handout `files/`, writeup,
 
 | Challenge | Type | Source | Launch | Folder |
 |---|---|---|---|---|
-| Formforge | Node app + Playwright bot | full source + Dockerfile | `docker compose up` | [`Web/Formforge/recreate`](../Web/Formforge/recreate) |
+| Formforge | Node app + Playwright bot | full source + Dockerfile | `docker compose up --build` (:3000) | [`Web/Formforge/recreate`](../Web/Formforge/recreate) |
 | Clearloom | Python Flask | full source | `python server.py` | [`Web/Clearloom/recreate`](../Web/Clearloom/recreate) |
-| Gift Wrapper | Next.js multi-service | full source + Dockerfiles | `docker compose up` | [`Web/Gift Wrapper/recreate`](../Web/Gift%20Wrapper/recreate) |
-| unWrapped | Python HTTP service | full source | `python server.py` | [`Crypto/unWrapped/recreate`](../Crypto/unWrapped/recreate) |
+| Gift Wrapper | Next.js multi-service | full source + Dockerfiles | `docker compose up --build` (needs `private/{flag,token}.env`, shipped) | [`Web/Gift Wrapper/recreate`](../Web/Gift%20Wrapper/recreate) |
+| unWrapped | FastAPI HTTP service | full source + synthetic secrets/segments | `./run.sh` (port 6010) | [`Crypto/unWrapped/recreate`](../Crypto/unWrapped/recreate) |
 | Chainvote | Python nc service | exact `chall.py` + shim | `socat` wrapper | [`Crypto/Chainvote/recreate`](../Crypto/Chainvote/recreate) |
 | matcha, mistki & marx | Python nc service | exact `chall.py` + Dockerfile | Dockerfile / `socat` | [`Crypto/matcha, mistki & marx/recreate`](../Crypto/matcha%2C%20mistki%20%26%20marx/recreate) |
 | Chronicle | ELF + Scudo | exact binary + libs + run.sh | `./run.sh` + socat | [`Pwn/Chronicle/recreate`](../Pwn/Chronicle/recreate) |
 | waypoint | ELF + Scudo | exact binary + libs + run.sh | `./run.sh` + socat | [`Pwn/waypoint/recreate`](../Pwn/waypoint/recreate) |
 | sstvDecoder | ELF + libs | exact binary + libs | socat wrapper | [`Pwn/sstvDecoder/recreate`](../Pwn/sstvDecoder/recreate) |
 | Muscleman | ELF + musl libc | exact binary + libc | socat wrapper | [`Pwn/Muscleman/recreate`](../Pwn/Muscleman/recreate) |
-| Your Year in Fraud | Python nc + real `ezkl` | genuine binary + full circuit | `python server.py` (port 6001) | [`Crypto/Your Year in Fraud/recreate`](../Crypto/Your%20Year%20in%20Fraud/recreate) |
+| Your Year in Fraud | Python nc + real `ezkl` | genuine binary + full circuit | `./serve.sh` (port 6001; `MODE=real ./serve.sh` after `./setup.sh`) | [`Crypto/Your Year in Fraud/recreate`](../Crypto/Your%20Year%20in%20Fraud/recreate) |
 
 ## Black-box challenges — locally built instances
 
@@ -32,7 +32,7 @@ These had no server material in the handout, but the description / writeups desc
 
 | Challenge | Instance | Folder |
 |---|---|---|
-| Cache Out! | Flask + Varnish 7.6 + ESI + admin bot | [`Web/Cache Out!/recreate`](../Web/Cache%20Out!/recreate) |
+| Cache Out! | Flask + Varnish 7.6 + ESI + admin bot (`docker compose up --build` → :6014, solver `solve/probe.py`) | [`Web/Cache Out!/recreate`](../Web/Cache%20Out!/recreate) |
 | SnipStash | Flask + CSP nonce + webpack publicPath pollution + admin bot | [`Web/SnipStash/recreate`](../Web/SnipStash/recreate) |
 | WrapVault | Express + async-onboarding race + PDF export | [`Web/WrapVault/recreate`](../Web/WrapVault/recreate) |
 | NO HO HO | smart-lock terminal (6-digit PIN in system files, 3-attempt lockout) | [`Misc/NO HO HO/recreate`](../Misc/NO%20HO%20HO/recreate) |

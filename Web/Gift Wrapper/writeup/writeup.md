@@ -1,5 +1,7 @@
 # Gift Wrapper
 
+> **Second writeup in this folder:** [krauq.md](krauq.md) — community writeup for the same challenge, imported from [ctf.krauq.com](https://ctf.krauq.com/backdoorctf-2026) (with local-run notes for the recreation).
+
 > **Source writeup:** [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (external solver writeup, included for reference). Screenshots are in `img/`.
 
 
@@ -44,7 +46,7 @@ and it prints attribute values without escaping. for DOMPurify an alt is just te
 
 why svg and not the usual `<img src=x onerror>`? the RSC payload of the page knows a single noscript child in div.wrap-preview, React drops my extra nodes when it hydrates, and an img only fires onerror once the request for /x has failed. `<svg onload>` fires while the parser builds it, before any script of the page runs
 
-![noscript breakout in the studio source](img/gift-wrapper/screen1.png)
+![noscript breakout in the studio source](img/screen1.png)
 
 first frame, the server html: my alt closes the noscript and the svg is outside. second frame, the RSC payload, a single noscript child with dangerouslySetInnerHTML, which is why the img loses
 
@@ -60,7 +62,7 @@ app.get("/", (req, res) => {
 
 every match adds one escaped `<li>` (views/index.ejs:27-28), a search that hits the flag note comes back longer than one that doesn't
 
-![vault search filtering the notes](img/gift-wrapper/screen2.png)
+![vault search filtering the notes](img/screen2.png)
 
 how do i see a body length from another site? Express puts a weak ETag on res.render, and jshttp/etag writes the size in hex, `W/"<len hex>-<hash>"`. past 0xfff the size takes one more digit and the header grows by one byte. one byte isn't much, except it comes back in the If-None-Match of the next navigation to the same url, and the vault has a header limit (services/vault/Dockerfile:12)
 

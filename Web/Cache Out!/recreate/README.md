@@ -21,7 +21,8 @@ Flag is a placeholder: set `FLAG` in `docker-compose.yml` (default `flag{local_p
 - **Store only on prefix match**: the backend sets `X-Store-Review: 1` when the ticket subject is a prefix of a verified ticket (the flag); Varnish stores those reviews for ~120 s and passes everything else.
 - **ESI `Vary` bypass**: an ESI tag in the ticket body makes Varnish drop `Vary: Cookie` + `Set-Cookie`, so the bot's review copy becomes public.
 - **Admin bot**: by default an in-app thread opens the escalated review with an admin cookie. A real Playwright bot is in `bot/bot.py` (`--profile browser-bot`).
-- **Frozen-Date oracle**: a stored hit returns the original backend `Date`; a miss returns a fresh one.
+- **Frozen-timestamp oracle**: a stored hit keeps the timestamp from the bot's fetch; a miss returns a fresh one. Varnish 7.6 rewrites the `Date` header on delivery, so this rebuild carries the timestamp in `X-Origin-Date` (same semantics as the backend `Date` in the original writeup).
+- **Bot goes through the edge**: the in-app bot thread requests `http://varnish/admin/review/<id>` (set `BOT_VIA_EDGE=0` to bypass).
 
 ## Solve
 
@@ -30,4 +31,6 @@ python3 solve/probe.py http://127.0.0.1:6014 "flag{h"     # single probe
 python3 solve/probe.py http://127.0.0.1:6014 --extract    # full prefix walk
 ```
 
-Each probe registers a ticket with the guessed prefix as subject + an ESI tag, escalates, waits for the bot, then compares the review's `Date` across two GETs 5 s apart. See the writeup for the original bash oracle and calibration details.
+Each probe registers a ticket with the guessed prefix as subject + an ESI tag, escalates, waits for the bot, then compares the review's `X-Origin-Date` across two GETs 5 s apart (the writeup's `Date` test — Varnish 7.6 rewrites `Date`, so the timestamp lives in `X-Origin-Date` here). See the writeup for the original bash oracle and calibration details.
+
+One probe costs ~9 s (4 s bot latency + 5 s second look), so a full `--extract` walk over the 68-character `CHARSET` can take ~10 minutes per character. Narrow `CHARSET` to the characters you expect (e.g. `abc...xyz0123456789_}`) or probe one character at a time while developing.

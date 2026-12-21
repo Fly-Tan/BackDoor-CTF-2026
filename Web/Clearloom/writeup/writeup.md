@@ -1,5 +1,7 @@
 # Clearloom
 
+> **Second writeup in this folder:** [krauq.md](krauq.md) — community writeup for the same challenge, imported from [ctf.krauq.com](https://ctf.krauq.com/backdoorctf-2026) (with local-run notes for the recreation).
+
 > **Source writeup:** [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (external solver writeup, included for reference). Screenshots are in `img/`.
 
 
@@ -151,7 +153,7 @@ target = the short vector (w_s s, -e, -t), w_s = round(sigma_e / sigma_s) = 12 s
 
 2. same body `{}` on both paths with the session, edge 403 on `/operator/`, the app on the encoded one (url_required = inside operator_import)
 
-![edge 403 vs app 400](img/clearloom/screen1.png)
+![edge 403 vs app 400](img/screen1.png)
 
 3. SSRF to coord /reconcile with an empty payload, the hidden mode shows up
 
@@ -159,7 +161,7 @@ target = the short vector (w_s s, -e, -t), w_s = round(sigma_e / sigma_s) = 12 s
 ~ ❯ curl -s -b jar.txt -X POST -H 'Content-Type: application/json' -d '{"url":"http://coord:8002\\@registry.clearloom-attest.example/../reconcile","payload":{}}' 'http://136.71.2.216:7000/api/v2/%6fperator/attestations/import'
 ```
 
-![reconcile leaks attestation_verify](img/clearloom/screen2.png)
+![reconcile leaks attestation_verify](img/screen2.png)
 
 4. the bundle, full json kept
 
@@ -168,7 +170,7 @@ target = the short vector (w_s s, -e, -t), w_s = round(sigma_e / sigma_s) = 12 s
 ~ ❯ jq '.registry_response.registry_response.attestation_bundle' resp.json > bundle.json
 ```
 
-![attestation bundle and the decoy](img/clearloom/screen3.png)
+![attestation bundle and the decoy](img/screen3.png)
 
 5. primal attack on the bundle, then unseal. `solve.py` sits next to `attest_seal.py` from the handout, fpylll for the LLL
 

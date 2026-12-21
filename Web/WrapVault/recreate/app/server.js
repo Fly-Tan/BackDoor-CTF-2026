@@ -79,16 +79,40 @@ app.post('/api/v1/recaps/report', requireCreator, (req, res) =>
 app.post('/api/v1/recaps/export', requireCreator, async (req, res) => {
   const r = recaps.get(Number(req.body.recapId));
   if (!r) return res.status(404).json({ error: 'not found' });
-  // The real app renders RAW markdown in headless Chrome and prints a PDF.
-  // Here we return an HTML "print sheet" that mimics the rendered page; use
-  // the bundled render_pdf.js (puppeteer) to turn it into a PDF if available.
+  // The real app renders RAW markdown in headless Chrome and prints a PDF, so
+  // an <iframe src="http://localhost:3000/internal/flag"> inside the recap is
+  // fetched from inside the deployment and ends up in the printed output.
+  // This rebuild emulates that render step: local iframes are fetched and
+  // inlined into the print sheet (non-local URLs are left as tags).
+  let body = r.description;
+  const frames = [...body.matchAll(/<iframe[^>]*src=["']([^"']+)["'][^>]*>\s*<\/iframe>/gi)];
+  for (const m of frames) {
+    let url;
+    try { url = new URL(m[1], 'http://localhost:3000/'); } catch { continue; }
+    if (!['localhost', '127.0.0.1'].includes(url.hostname)) continue;
+    try {
+      const resp = await fetch(url, { signal: AbortSignal.timeout(3000) });
+      const text = await resp.text();
+      body = body.replace(m[0], `<pre class="rendered-frame">${text}</pre>`);
+    } catch (e) {
+      body = body.replace(m[0], `<pre class="rendered-frame">[iframe error: ${e.message}]</pre>`);
+    }
+  }
   const html = `<!doctype html><html><head><title>WrapVault export</title></head>
-<body>${r.description}</body></html>`;
+<body>${body}</body></html>`;
   res.type('html').send(html);
 });
 
 // internal flag endpoint — only reachable from inside the deployment
-app.get('/internal/flag', (req, res) => res.type('text').send(FLAG));
+app.get('/internal/flag', (req, res) => {
+  // "reachable only inside the deployment": loopback only (the headless export
+  // browser runs in this container and asks for http://localhost:3000/...).
+  const ip = (req.socket.remoteAddress || '').replace('::ffff:', '');
+  if (process.env.ALLOW_EXTERNAL_FLAG !== '1' && !['127.0.0.1', '::1'].includes(ip)) {
+    return res.status(403).send('forbidden');
+  }
+  return res.type('text').send(FLAG);
+});
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public/index.html')));
 

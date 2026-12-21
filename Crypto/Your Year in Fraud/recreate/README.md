@@ -21,6 +21,15 @@ cd server
 
 ## Run
 
+Quick start — model-mode verifier, no setup needed (same protocol, same three checks):
+
+```sh
+./serve.sh                 # nc 127.0.0.1 6001
+python3 solve/solve.py 127.0.0.1 6001
+```
+
+Real `ezkl` mode (after `./setup.sh`, i.e. `cd server && ./setup.sh`):
+
 ```sh
 cd server
 python3 server.py                                   # 127.0.0.1:6001

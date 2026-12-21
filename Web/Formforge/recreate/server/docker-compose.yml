@@ -1,3 +1,4 @@
+name: backdoor-formforge
 services:
   app:
     build: .
@@ -6,8 +7,8 @@ services:
         aliases: [ "formforge.test" ]
     environment:
       - "PORT=3000"
-      - "FLAG=${FLAG:?set FLAG to the challenge flag}"
-      - "MOD_TOKEN=${MOD_TOKEN:?set MOD_TOKEN to a random secret, e.g. export MOD_TOKEN=$(openssl rand -hex 24)}"
+      - "FLAG=${FLAG:-flag{local_placeholder_formforge}}"
+      - "MOD_TOKEN=${MOD_TOKEN:-local_mod_token_change_me}"
     ports: [ "3000:3000" ]
   bot:
     image: mcr.microsoft.com/playwright:v1.65.1-jammy
@@ -15,6 +16,6 @@ services:
     volumes: [ "./bot:/work/bot", "./package.json:/work/package.json" ]
     environment:
       - "ORIGIN=http://formforge.test:3000"
-      - "MOD_TOKEN=${MOD_TOKEN:?set MOD_TOKEN to a random secret, e.g. export MOD_TOKEN=$(openssl rand -hex 24)}"
+      - "MOD_TOKEN=${MOD_TOKEN:-local_mod_token_change_me}"
     command: sh -c "npm i --no-save playwright@1.65.1 && node bot/bot.js"
     depends_on: [ app ]

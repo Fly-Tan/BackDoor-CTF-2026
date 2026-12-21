@@ -1,5 +1,7 @@
 # Cache Out!
 
+> **Second writeup in this folder:** [krauq.md](krauq.md) — community writeup for the same challenge, imported from [ctf.krauq.com](https://ctf.krauq.com/backdoorctf-2026) (with local-run notes for the recreation).
+
 > **Source writeup:** [miauzxw/backdoorctf-2026](https://github.com/miauzxw/backdoorctf-2026) (external solver writeup, included for reference). Screenshots are in `img/`.
 
 
@@ -9,7 +11,7 @@
 
 black box, Varnish 7.6 in front of a Flask ticket desk. every escalated ticket gets opened by the admin bot on /admin/review/<id>, that page runs a "similar issues" lookup with my subject against the verified tickets, and Varnish only keeps a review that matched. one ESI tag in the body kills the `Vary: Cookie`, anyone can read the bot's copy after that, and a frozen `Date` tells stored or not stored. flag = the subject of a verified ticket, prefix match, so one ticket and one escalation per character
 
-![docs](img/cache-out/screen1.png)
+![docs](img/screen1.png)
 
 ## Recon
 
@@ -75,15 +77,15 @@ Set-Cookie: session=<redacted>; HttpOnly; Path=/; SameSite=Lax
 
 `<esi:include` is all the filter hunts, the other ESI tags walk through. one in the body, `<esi:comment text="n"/>` for me, and the response changes shape: Varnish parses the page, the tag vanishes, `Vary: Cookie` and `Set-Cookie` go with it
 
-![ticket with the esi tag](img/cache-out/screen2.png)
+![ticket with the esi tag](img/screen2.png)
 
 escalated that ticket, waited, then opened its review, and the Date isn't mine
 
-![cached review headers](img/cache-out/screen3.png)
+![cached review headers](img/screen3.png)
 
 escalation left at 16:55:39, 16:55:45 is the bot. my two GETs a bit after 16:56, 9 s apart, both got its copy. `private, no-store` on a stored object lol, the VCL decides on something else than that header
 
-![two GETs same Date](img/cache-out/screen4.png)
+![two GETs same Date](img/screen4.png)
 
 random subject now, the Date moves at each GET, never stored
 
@@ -128,7 +130,7 @@ probe() {
 
 first batch on answers i already knew: the known prefix, two first chars, a random word, and four prefixes of tickets i escalated myself an hour earlier
 
-![oracle log](img/cache-out/screen5.png)
+![oracle log](img/screen5.png)
 
 `age` = how much older than my first GET the Date is, `same=y` = the two GETs agree
 

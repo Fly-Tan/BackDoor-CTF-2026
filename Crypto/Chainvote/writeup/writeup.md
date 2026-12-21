@@ -1,5 +1,7 @@
 # Writeup — Chainvote (Crypto, 239 pts)
 
+> **Second writeup in this folder:** [krauq.md](krauq.md) — community writeup for the same challenge, imported from [ctf.krauq.com](https://ctf.krauq.com/backdoorctf-2026) (with local-run notes for the recreation).
+
 - Challenge ID: 18 · <https://backdoor.infoseciitr.in/challenges/18>
 - Author: `jrke`
 - Solved by team **I love Jo Ann** — 2026-12-20 04:01:05 UTC

@@ -16,23 +16,27 @@ backend default {
 }
 
 sub vcl_recv {
+    # Never lookup non-GET requests: POSTs must reach the app intact
+    # (returning hash on a POST makes Varnish fetch the URL with GET).
+    if (req.method != "GET" && req.method != "HEAD") {
+        return (pass);
+    }
+    # Only the review pages and docs are cacheable surfaces; session pages
+    # (dashboard/tickets) always go straight to the app.
+    if (req.url !~ "^/admin/review/" && req.url !~ "^/docs") {
+        return (pass);
+    }
     # url-only key: Varnish's default hash is host+url, so force host out.
     set req.http.host = "cache-out.local";
-    unset req.http.cookie;              # we do not key on cookies
-    if (req.url ~ "^/admin/review/") {
-        # strip Vary/Cookie influence so the bot copy can be shared
-        unset req.http.cookie;
-    }
-    return(hash);
+    return (hash);
 }
 
 sub vcl_hash {
     hash_data(req.url);                 # URL ONLY
-    return(lookup);
+    return (lookup);
 }
 
 sub vcl_backend_response {
-    set beresp.ttl = 120s;
     set beresp.grace = 10s;
 
     if (bereq.url ~ "^/admin/review/") {
@@ -42,28 +46,26 @@ sub vcl_backend_response {
             unset beresp.http.Set-Cookie;
             set beresp.http.X-Cache-Status = "hit-stored";
             set beresp.ttl = 120s;
-            return(deliver);
-        } else {
-            # no match -> never store
-            set beresp.uncacheable = true;
-            set beresp.ttl = 0s;
-            set beresp.http.X-Cache-Status = "miss-pass";
-            return(deliver);
+            return (deliver);
         }
+        # no match -> never store
+        set beresp.uncacheable = true;
+        set beresp.ttl = 0s;
+        set beresp.http.X-Cache-Status = "miss-pass";
+        return (deliver);
     }
 
-    # docs/s静态 pages: public cacheable
+    # docs/static pages: public cacheable
     if (beresp.http.Cache-Control ~ "public") {
-        unset beresp.http.set-cookie;
-        return(deliver);
+        unset beresp.http.Set-Cookie;
+        set beresp.ttl = 120s;
+        return (deliver);
     }
 
-    # ESI: enable processing so the tag is stripped from the body. The app's
-    # ticket body carries <esi:comment> which Varnish parses and removes.
-    if (beresp.http.Content-Type ~ "text/html" && bereq.url ~ "^/tickets/") {
-        set beresp.do_esi = true;
-    }
-    return(deliver);
+    # anything with a session cookie or marked private is never stored
+    set beresp.uncacheable = true;
+    set beresp.ttl = 0s;
+    return (deliver);
 }
 
 sub vcl_deliver {
@@ -76,5 +78,5 @@ sub vcl_deliver {
     }
     unset resp.http.Age;
     unset resp.http.X-Varnish;
-    return(deliver);
+    return (deliver);
 }
