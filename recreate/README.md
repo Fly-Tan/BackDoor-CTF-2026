@@ -14,7 +14,7 @@ This keeps all material for a challenge (description, handout `files/`, writeup,
 
 | Challenge | Type | Source | Launch | Folder |
 |---|---|---|---|---|
-| Formforge | Node app + Playwright bot | full source + Dockerfile | `docker compose up --build` (:3000) | [`Web/Formforge/recreate`](../Web/Formforge/recreate) |
+| Formforge | Node app + Playwright bot | full source + Dockerfile | `docker compose up --build` (:3000) or `local/run.sh` (no Docker) | [`Web/Formforge/recreate`](../Web/Formforge/recreate) |
 | Clearloom | Python Flask | full source | `python server.py` | [`Web/Clearloom/recreate`](../Web/Clearloom/recreate) |
 | Gift Wrapper | Next.js multi-service | full source + Dockerfiles | `docker compose up --build` (needs `private/{flag,token}.env`, shipped) **or** `local/run.sh` (nginx + node, no Docker) | [`Web/Gift Wrapper/recreate`](../Web/Gift%20Wrapper/recreate) |
 | unWrapped | FastAPI HTTP service | full source + synthetic secrets/segments | `./run.sh` (port 6010) | [`Crypto/unWrapped/recreate`](../Crypto/unWrapped/recreate) |
